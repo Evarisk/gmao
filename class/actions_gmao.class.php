@@ -201,7 +201,8 @@ class ActionsGmao
                 $permissiontodelete = $user->hasRight('ticket', 'delete');
             }
 
-            if ($action == 'pdfGeneration') {
+            // Only its own documents: the action then exits, the documents of the other modules of the card (Digirisk) would never be converted
+            if ($action == 'pdfGeneration' && preg_match('/^gmaoticketdocument\//', GETPOST('file'))) {
                 $moduleName          = 'GMAO';
                 $moduleNameLowerCase = strtolower($moduleName);
                 $upload_dir          = $conf->gmao->multidir_output[$conf->entity ?? 1];
