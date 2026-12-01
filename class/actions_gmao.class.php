@@ -276,12 +276,12 @@ class ActionsGmao
                                 $headers         = fgetcsv($fileCSV);
                                 $expectedHeaders = ['FK_STOCK', 'FK_PRODUCT', 'BATCH', 'QTY'];
                                 if ($headers === $expectedHeaders) {
+                                    // The header line has already been read above: every remaining line is data
                                     $dataCSV = [];
                                     while (($row = fgetcsv($fileCSV)) !== false) {
                                         $dataCSV[] = $row;
                                     }
                                     fclose($fileCSV);
-                                    unset($dataCSV[0]);
 
                                     foreach ($dataCSV as $cell) {
                                         $inventoryLine = new InventoryLine($this->db);
