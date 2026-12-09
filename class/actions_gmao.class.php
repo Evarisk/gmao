@@ -201,7 +201,8 @@ class ActionsGmao
                 $permissiontodelete = $user->hasRight('ticket', 'delete');
             }
 
-            if ($action == 'pdfGeneration') {
+            // Only its own documents: the action then exits, the documents of the other modules of the card (Digirisk) would never be converted
+            if ($action == 'pdfGeneration' && preg_match('/^gmaoticketdocument\//', GETPOST('file'))) {
                 $moduleName          = 'GMAO';
                 $moduleNameLowerCase = strtolower($moduleName);
                 $upload_dir          = $conf->gmao->multidir_output[$conf->entity ?? 1];
@@ -275,12 +276,12 @@ class ActionsGmao
                                 $headers         = fgetcsv($fileCSV);
                                 $expectedHeaders = ['FK_STOCK', 'FK_PRODUCT', 'BATCH', 'QTY'];
                                 if ($headers === $expectedHeaders) {
+                                    // The header line has already been read above: every remaining line is data
                                     $dataCSV = [];
                                     while (($row = fgetcsv($fileCSV)) !== false) {
                                         $dataCSV[] = $row;
                                     }
                                     fclose($fileCSV);
-                                    unset($dataCSV[0]);
 
                                     foreach ($dataCSV as $cell) {
                                         $inventoryLine = new InventoryLine($this->db);
