@@ -1,26 +1,24 @@
-# [GMAO] [1.2.1] - Conversion PDF soumise au droit de générer le document - Styles à jour après une mise à jour
+# [GMAO] [1.2.2] - Import en masse des lots complet - Conversion PDF de la fiche ticket limitée aux documents GMAO
 
-Description : la conversion en PDF d'un document depuis la fiche ticket demande désormais le droit de générer ce document, et le navigateur charge les nouveaux styles et scripts après une mise à jour, sans Ctrl+F5.
+Description : l'import en masse des lots crée de nouveau toutes les lignes du fichier, et la conversion en PDF depuis la fiche ticket laisse les documents des autres modules (Digirisk) à leur propre module.
 
-**Cette version demande Saturne 23.10.1 ou supérieur.**
-
-**À installer avant Saturne 23.11.0, ou en même temps.** Avec une version antérieure de GMAO, Saturne 23.11.0 refuserait la conversion en PDF sur la fiche ticket.
+**Cette version demande Saturne 23.13.0 ou supérieur.**
 
 ## Améliorations & corrections
 
-### Documents
+### Inventaire
 
-* La conversion en PDF d'un document depuis la fiche ticket demande le droit de générer ce document, comme le bouton « Générer ».
+* L'import en masse des lots perdait la première ligne de données du fichier : un fichier de 3 lots n'en créait que 2. Toutes les lignes sont maintenant importées.
 
-### Affichage
+### Documents de la fiche ticket
 
-* Après une mise à jour de GMAO ou de Saturne, la fiche ticket charge les nouveaux styles et scripts : plus besoin de vider le cache du navigateur (Ctrl+F5).
+* La conversion en PDF depuis la fiche ticket ne traite plus que les documents GMAO : elle n'empêche plus la conversion des documents Digirisk de la même fiche.
 
 ## Testez les nouveautés maintenant
 
-**Allez tester la fiche ticket et ses documents sur la démo : [https://demodoli.digirisk.com/](https://demodoli.digirisk.com/)**
+**Allez tester la fiche ticket et l'inventaire sur la démo : [https://demodoli.digirisk.com/](https://demodoli.digirisk.com/)**
 
-## Comparaison des versions [1.2.0](https://github.com/Evarisk/gmao/compare/1.2.0...1.2.1) et 1.2.1
+## Comparaison des versions [1.2.1](https://github.com/Evarisk/gmao/compare/1.2.1...1.2.2) et 1.2.2
 
-* [#100] [Assets] fix: version the assets printed by hand through saturne_asset_full_url [`148e7667`](https://github.com/Evarisk/gmao/commit/148e7667)
-* [Documents] fix: génération PDF manuelle soumise au droit de générer le document [`ad5636d8`](https://github.com/Evarisk/gmao/commit/ad5636d8)
+* [#52] [Inventaire] fix: l'import en masse des lots ne perd plus la première ligne de données [`780e639e`](https://github.com/Evarisk/gmao/commit/780e639e)
+* [#104] [Ticket] fix: la conversion PDF de la fiche ticket ne traite que les documents GMAO [`eb60e5a3`](https://github.com/Evarisk/gmao/commit/eb60e5a3)
